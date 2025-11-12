@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tugas 5 - jQuery: Show / Hide Password</title>
+  <style>
+    body { font-family: system-ui, Arial; padding: 24px; background:#f7f8fb; color:#111; }
+    .card { max-width:420px; margin:0 auto; background:#fff; padding:20px; border-radius:8px;
+           box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    label { display:block; margin-bottom:6px; font-weight:600; }
+    input[type="password"], input[type="text"] {
+      width:100%; padding:10px 12px; border:1px solid #d4d8dd; border-radius:6px; margin-bottom:12px;
+      box-sizing:border-box;
+    }
+    .row { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+    .btn { padding:8px 12px; border-radius:6px; border: none; cursor:pointer; }
+    .btn-primary { background:#3b82f6; color:#fff; }
+    .btn-outline { background:transparent; border:1px solid #3b82f6; color:#3b82f6; }
+    .note { font-size:13px; color:#555; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tugas 5 - jQuery</h2>
+    <p class="note">Contoh show / hide password menggunakan <strong>checkbox</strong> dan <strong>button</strong> (menggunakan jQuery).</p>
+
+    <!-- Example 1: Checkbox -->
+    <section>
+      <label for="pw1">Password (checkbox)</label>
+      <input id="pw1" type="password" placeholder="Masukkan password">
+      <div class="row">
+        <input id="toggleCheckbox" type="checkbox">
+        <label for="toggleCheckbox" style="margin:0;">Tampilkan password</label>
+      </div>
+    </section>
+
+    <hr style="border:none;border-top:1px solid #eef1f6;margin:14px 0;">
+
+    <!-- Example 2: Button -->
+    <section>
+      <label for="pw2">Password (button)</label>
+      <input id="pw2" type="password" placeholder="Masukkan password">
+      <div class="row">
+        <button id="btnToggle" class="btn btn-outline" type="button">Show</button>
+        <button id="btnClear" class="btn" style="background:#ef4444;color:#fff;">Clear</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-+qe/6Y+Xk5C8L8YjwY9xDk7QK6v5c2b0Y+Z6bDg4C3k="
+    crossorigin="anonymous"></script>
+
+  <script>
+    $(document).ready(function() {
+      // 1) Checkbox toggle (mengubah type attribute)
+      $('#toggleCheckbox').on('change', function() {
+        var isChecked = $(this).prop('checked');
+        $('#pw1').attr('type', isChecked ? 'text' : 'password');
+      });
+
+      // 2) Button toggle (ganti teks button dan type)
+      $('#btnToggle').on('click', function() {
+        var $pw = $('#pw2');
+        var currentType = $pw.attr('type');
+        if (currentType === 'password') {
+          $pw.attr('type', 'text');
+          $(this).text('Hide');
+        } else {
+          $pw.attr('type', 'password');
+          $(this).text('Show');
+        }
+      });
+
+      // 3) contoh tambahan: tombol clear
+      $('#btnClear').on('click', function() {
+        $('#pw2').val('');
+        // jika saat itu sedang show, kembalikan ke password
+        $('#pw2').attr('type', 'password');
+        $('#btnToggle').text('Show');
+      });
+
+      // (opsional) keyboard accessibility: tekan Ctrl+M untuk toggle pw2
+      $(document).on('keydown', function(e) {
+        if (e.ctrlKey && e.key.toLowerCase() === 'm') {
+          $('#btnToggle').click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
